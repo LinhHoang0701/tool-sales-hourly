@@ -5,6 +5,7 @@ import { useToast } from './Toast';
 
 export default function FileUpload({ onDataLoaded }) {
   const fileRef = useRef(null);
+  const selectRef = useRef(null);
   const [fileMeta, setFileMeta] = useState(null);
   const [showMapping, setShowMapping] = useState(false);
   const [headers, setHeaders] = useState([]);
@@ -124,14 +125,13 @@ export default function FileUpload({ onDataLoaded }) {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 8, alignItems: 'end' }}>
             <div className="field">
               <label>Cột thời gian trong file</label>
-              <select id="timeColumnSelect">
+              <select ref={selectRef}>
                 <option value="">— Phân bổ tất cả vào giờ 00 —</option>
                 {headers.map(h => <option key={h} value={h}>{h}</option>)}
               </select>
             </div>
             <button className="btn btn-outline" onClick={() => {
-              const sel = document.getElementById('timeColumnSelect');
-              handleMappingConfirm(sel?.value || '');
+              handleMappingConfirm(selectRef.current?.value || '');
             }}>Xác nhận</button>
           </div>
         </div>

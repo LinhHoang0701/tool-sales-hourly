@@ -1,17 +1,19 @@
 'use client';
-import { useState, useCallback } from 'react';
-import { formatVND, parseVND } from '@/lib/format';
+import { useState, useCallback, useRef } from 'react';
+import { formatVND } from '@/lib/format';
 
 export default function VndInput({ value, onChange, readOnly = false, className = '', style = {} }) {
   const [editing, setEditing] = useState(false);
   const [raw, setRaw] = useState('');
+  const valueRef = useRef(value);
+  valueRef.current = value;
 
   const handleFocus = useCallback(() => {
     if (readOnly) return;
     setEditing(true);
-    const n = parseFloat(value) || 0;
+    const n = parseFloat(valueRef.current) || 0;
     setRaw(n === 0 ? '' : String(n));
-  }, [value, readOnly]);
+  }, [readOnly]);
 
   const handleBlur = useCallback(() => {
     setEditing(false);

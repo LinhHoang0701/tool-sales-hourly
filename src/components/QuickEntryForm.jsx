@@ -75,6 +75,11 @@ export default function QuickEntryForm({ config, sales, onAdd }) {
     }
     if (nextH) setHour(nextH);
 
+    // Reset form fields after adding
+    setReceiptCount(0); setGto(0); setDiscount(0);
+    setCash(0); setAtm(0); setVisa(0); setMc(0);
+    setAmex(0); setVoucher(0); setOthers(0); setSc(0); setPax(0);
+
     toast(isUpdate ? `Đã cập nhật giờ ${hour}:00` : `Đã thêm giờ ${hour}:00 vào bảng!`, 'success', 2500);
   }, [config, hour, receiptCount, gto, vatAmt, discAmt, sc, pax, cash, atm, visa, mc, amex, voucher, others, sales, onAdd, toast]);
 

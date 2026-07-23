@@ -1,6 +1,8 @@
 'use client';
+import { useTokenCtx } from '@/contexts/TokenContext';
 
-export default function Header({ dark, onToggleTheme, token, formatCountdown, secsLeft }) {
+export default function Header({ dark, onToggleTheme }) {
+  const { token, formatCountdown } = useTokenCtx();
   const countdown = formatCountdown?.();
 
   return (
